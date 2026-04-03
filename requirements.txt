@@ -1,0 +1,28 @@
+# ─── Core ─────────────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+python-dotenv>=1.0.0
+groq>=0.9.0                    # Free LLM API (Llama 3.3 70B, 300 tok/sec)
+supabase>=2.4.0                # Supabase Python client (leads + conversation DB)
+requests>=2.31.0               # HTTP client — used for Sarvam AI STT + TTS API calls
+
+# ─── Voice: STT ───────────────────────────────────────────────────────────────
+# PRIMARY: Sarvam AI saarika:v2 (cloud API — set SARVAM_API_KEY in .env)
+#   → No extra package needed, uses requests above
+# FALLBACK: faster-whisper (local, only if SARVAM_API_KEY is not set)
+faster-whisper>=1.0.0          # Local Whisper on CUDA (RTX 3050 compatible)
+torch>=2.1.0                   # PyTorch — install CUDA version separately if using Whisper
+
+# ─── Voice: TTS ───────────────────────────────────────────────────────────────
+# PRIMARY: Sarvam AI bulbul:v1 (cloud API — set SARVAM_API_KEY in .env)
+#   → No extra package needed, uses requests above
+# FALLBACKS (used if SARVAM_API_KEY is not set):
+edge-tts>=6.1.0                # Microsoft Edge neural TTS (free, no key needed)
+gTTS>=2.5.0                    # Google TTS — better quality for Marathi & Indian langs
+pyttsx3>=2.90                  # Offline TTS last resort (no internet needed)
+
+# ─── RAG ──────────────────────────────────────────────────────────────────────
+chromadb>=0.5.0                # Local vector database
+sentence-transformers>=3.0.0   # Local embeddings (all-MiniLM-L6-v2)
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+numpy>=1.24.0
